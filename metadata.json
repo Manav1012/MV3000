@@ -1,0 +1,6 @@
+{
+  "name": "MV3000",
+  "description": "Cinematic interactive sports showcase and concept apparel platform celebrating Max Verstappen, Lionel Messi, Virat Kohli, Saina Nehwal, and Salima Tete.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
