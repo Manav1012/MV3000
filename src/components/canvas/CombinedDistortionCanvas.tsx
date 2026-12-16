@@ -5,6 +5,7 @@ interface CombinedDistortionCanvasProps {
   imageUrl: string;
   label: string;
   scrollIntensity?: number;
+  backdropColor?: string;
 }
 
 interface GrainParticle {
@@ -24,6 +25,7 @@ export function CombinedDistortionCanvas({
   imageUrl,
   label,
   scrollIntensity = 0,
+  backdropColor = '#08080A',
 }: CombinedDistortionCanvasProps) {
   const { reducedMotion } = useApp();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -62,8 +64,8 @@ export function CombinedDistortionCanvas({
 
     const resize = () => {
       const rect = box.getBoundingClientRect();
-      width = Math.max(300, Math.floor(rect.width));
-      height = Math.max(260, Math.floor(rect.height));
+      width = Math.max(280, Math.floor(rect.width));
+      height = Math.max(240, Math.floor(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.floor(width * dpr);
@@ -77,7 +79,7 @@ export function CombinedDistortionCanvas({
         const ia = img.naturalWidth / img.naturalHeight;
         const ba = width / height;
         srcCtx.clearRect(0, 0, width, height);
-        srcCtx.fillStyle = '#08080A';
+        srcCtx.fillStyle = backdropColor;
         srcCtx.fillRect(0, 0, width, height);
 
         if (ia < 1.05 && ba > 1.1) {
@@ -89,14 +91,14 @@ export function CombinedDistortionCanvas({
 
           const edgeW = Math.min(90, dw * 0.25);
           const lGrad = srcCtx.createLinearGradient(dx, 0, dx + edgeW, 0);
-          lGrad.addColorStop(0, '#08080A');
+          lGrad.addColorStop(0, backdropColor);
           lGrad.addColorStop(1, 'rgba(8, 8, 10, 0)');
           srcCtx.fillStyle = lGrad;
           srcCtx.fillRect(dx - 2, dy, edgeW + 2, dh);
 
           const rGrad = srcCtx.createLinearGradient(dx + dw - edgeW, 0, dx + dw, 0);
           rGrad.addColorStop(0, 'rgba(8, 8, 10, 0)');
-          rGrad.addColorStop(1, '#08080A');
+          rGrad.addColorStop(1, backdropColor);
           srcCtx.fillStyle = rGrad;
           srcCtx.fillRect(dx + dw - edgeW, dy, edgeW + 2, dh);
         } else {
@@ -109,7 +111,7 @@ export function CombinedDistortionCanvas({
             dx = (width - dw) / 2;
           } else {
             dh = width / ia;
-            dy = (height - dh) * 0.18;
+            dy = (height - dh) * 0.14;
           }
           srcCtx.drawImage(img, dx, dy, dw, dh);
         }
@@ -177,7 +179,7 @@ export function CombinedDistortionCanvas({
       const totalDrive = Math.max(st.hoverStrength, scrollDisp);
 
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08080A';
+      ctx.fillStyle = backdropColor;
       ctx.fillRect(0, 0, width, height);
 
       if (totalDrive < 0.005) {
@@ -244,7 +246,7 @@ export function CombinedDistortionCanvas({
       ro.disconnect();
       io.disconnect();
     };
-  }, [imageUrl, reducedMotion]);
+  }, [imageUrl, reducedMotion, backdropColor]);
 
   const handlePointer = (clientX: number, clientY: number) => {
     const rect = boxRef.current?.getBoundingClientRect();

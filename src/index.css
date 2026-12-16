@@ -20,7 +20,7 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #08080a;
     letter-spacing: 0.01em;
   }
