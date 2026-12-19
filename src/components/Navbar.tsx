@@ -23,13 +23,18 @@ export function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-[#08080A]/90 border-b border-white/8">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Brand Logo */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="font-display text-2xl md:text-3xl font-extrabold tracking-tight text-white hover:text-[#D2FF00] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D2FF00] rounded"
+          aria-label="MV3000 Home"
+          className="inline-flex items-center shrink-0 rounded-lg overflow-hidden border border-white/10 hover:border-[#D2FF00]/70 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D2FF00]"
         >
-          MV3000
+          <img
+            src="/assets/mv3000-wordmark.png"
+            alt="MV3000"
+            className="h-9 md:h-10 w-auto block object-cover"
+          />
         </button>
 
         {/* Zone 2: 5 clean single-line navigation links */}

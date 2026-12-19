@@ -19,9 +19,14 @@ export function Footer() {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="font-display text-3xl font-extrabold tracking-tight text-white hover:text-[#D2FF00] transition-colors cursor-pointer"
+            aria-label="MV3000 Home"
+            className="inline-flex items-center rounded-xl overflow-hidden border border-white/10 hover:border-[#D2FF00]/70 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D2FF00]"
           >
-            MV3000
+            <img
+              src="/assets/mv3000-wordmark.png"
+              alt="MV3000"
+              className="h-11 md:h-12 w-auto block object-cover"
+            />
           </button>
           <p className="text-sm leading-relaxed max-w-md text-[#9CA3AF]">
             Interactive sports showcase and technical concept apparel celebrating elite precision across Formula 1, Football, Cricket, Badminton, and Indian Women’s Hockey.
